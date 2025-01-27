@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Recipe Finder</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Quick Recipe Finder</h1>
+            <p>Enter your ingredients and discover delicious recipes!</p>
+        </header>
+
+        <main>
+            <section class="ingredient-input">
+                <div class="input-container">
+                    <input type="text" id="ingredientInput" placeholder="Enter ingredients (e.g., chicken, rice)">
+                    <button id="findRecipes">Find Recipes</button>
+                </div>
+            </section>
+
+            <section class="recipes-container">
+                <div id="recipesList"></div>
+            </section>
+
+            <section class="timer-container">
+                <div class="timer">
+                    <h2>Cooking Timer</h2>
+                    <div class="timer-display">
+                        <span id="minutes">00</span>:<span id="seconds">00</span>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="startTimer">Start</button>
+                        <button id="pauseTimer">Pause</button>
+                        <button id="resetTimer">Reset</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
