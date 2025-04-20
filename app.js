@@ -13,6 +13,31 @@ let timerInterval;
 let totalSeconds = 0;
 let isTimerRunning = false;
 
+// Add sample recipes array at the top
+const sampleRecipes = [
+    {
+        name: "Chicken Stir-Fry",
+        ingredients: ["chicken breast", "vegetables", "soy sauce", "garlic"],
+        instructions: "1. Cut chicken into strips\n2. Sauté garlic\n3. Add vegetables and chicken\n4. Stir-fry with soy sauce",
+        cookTime: "20 mins",
+        image: "https://www.themealdb.com/images/ingredients/chicken.png"
+    },
+    {
+        name: "Pasta Carbonara",
+        ingredients: ["spaghetti", "eggs", "bacon", "parmesan"],
+        instructions: "1. Cook pasta\n2. Fry bacon\n3. Mix eggs with cheese\n4. Combine all ingredients",
+        cookTime: "25 mins",
+        image: "https://images.unsplash.com/photo-1588013273468-315fd88ea34c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600"
+    },
+    {
+        name: "Vegetable Soup",
+        ingredients: ["carrots", "celery", "onion", "vegetable broth"],
+        instructions: "1. Chop vegetables\n2. Sauté in pot\n3. Add broth\n4. Simmer for 30 mins",
+        cookTime: "40 mins",
+        image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?ixlib=rb-1.2.1&auto=format&fit=crop&w=600"
+    }
+];
+
 // Helper function to make API calls
 async function fetchRecipeData(url) {
     try {
@@ -161,7 +186,7 @@ function showNoRecipesFound(ingredients) {
         <div class="ai-recipe-container">
             <div class="ai-recipe-header">
                 <h3>Recipe Variations with Your Ingredients</h3>
-                <p>Here are different ways to cook with your ingredients!</p>
+                <p>Here are different AI🤖 ways to cook with your ingredients!</p>
             </div>
             <div class="recipes-grid">
                 ${recipeVariations.map(recipe => `
@@ -255,20 +280,28 @@ function displayRecipe(recipe, container, searchIngredients, matchCount, totalIn
         .filter(step => step.length > 0);
 
     recipeCard.innerHTML = `
-        <div class="recipe-content">
-            <h3>${recipe.strMeal}</h3>
-            <div class="match-count">
-                <span>Contains ${matchCount} of ${totalIngredients} ingredients</span>
-                <div class="matched-ingredients">
-                    Matched: ${matchedIngredients.join(', ')}
+        <div class="recipe-image">
+            <img src="${recipe.image}" alt="${recipe.name}">
+            <div class="recipe-header">
+                <h3>${recipe.name}</h3>
+                <div class="cook-time-badge">
+                    <i class="fas fa-clock"></i>
+                    <span>${recipe.cookTime}</span>
                 </div>
             </div>
-            <div class="cooking-time">
-                <i class="fas fa-clock"></i>
-                Estimated Cooking Time: ${cookingTime} minutes
-            </div>
-            <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}" class="recipe-image">
+        </div>
+        <div class="recipe-content">
             <div class="recipe-details">
+                <div class="match-count">
+                    <span>Contains ${matchCount} of ${totalIngredients} ingredients</span>
+                    <div class="matched-ingredients">
+                        Matched: ${matchedIngredients.join(', ')}
+                    </div>
+                </div>
+                <div class="cooking-time">
+                    <i class="fas fa-clock"></i>
+                    Estimated Cooking Time: ${cookingTime} minutes
+                </div>
                 <div class="ingredients-section">
                     <h4>Ingredients:</h4>
                     <ul>
@@ -593,6 +626,56 @@ function resetTimer(button) {
     timerButton.style.display = 'block';
     timerDisplay.style.display = 'none';
 }
+
+// Modify the display function to handle sample recipes
+function displayRecipes(recipes) {
+    const recipesList = document.getElementById('recipesList');
+    recipesList.innerHTML = '<div class="recipes-grid"></div>';
+    const recipesGrid = recipesList.querySelector('.recipes-grid');
+
+    recipes.forEach(recipe => {
+        const recipeCard = document.createElement('div');
+        recipeCard.className = 'recipe-card';
+        recipeCard.innerHTML = `
+            <div class="recipe-image">
+                <img src="${recipe.image}" alt="${recipe.name}">
+                <div class="recipe-header">
+                    <h3>${recipe.name}</h3>
+                    <div class="cook-time-badge">
+                        <i class="fas fa-clock"></i>
+                        <span>${recipe.cookTime}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="recipe-content">
+                <div class="recipe-details">
+                    <div class="ingredients-section">
+                        <h4><i class="fas fa-carrot"></i> Ingredients</h4>
+                        <ul class="ingredients-list">
+                            ${recipe.ingredients.map(ing => `
+                                <li>${ing}</li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div class="instructions-section">
+                        <h4><i class="fas fa-list-ol"></i> Instructions</h4>
+                        <ol class="instructions-list">
+                            ${recipe.instructions.split('\n').map(step => `
+                                <li>${step}</li>
+                            `).join('')}
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        `;
+        recipesGrid.appendChild(recipeCard);
+    });
+}
+
+// Add event listener to show sample recipes on page load
+document.addEventListener('DOMContentLoaded', () => {
+    displayRecipes(sampleRecipes);
+});
 
 // Event listeners
 findRecipesBtn.addEventListener('click', findRecipes);

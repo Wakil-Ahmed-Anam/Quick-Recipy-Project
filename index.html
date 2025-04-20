@@ -9,6 +9,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Add navigation bar -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>QuickRecipes</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">Recipes</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
     <div class="container">
         <header>
             <h1>Quick Recipe Finder</h1>
@@ -26,22 +42,37 @@
             <section class="recipes-container">
                 <div id="recipesList"></div>
             </section>
-
-            <section class="timer-container">
-                <div class="timer">
-                    <h2>Cooking Timer</h2>
-                    <div class="timer-display">
-                        <span id="minutes">00</span>:<span id="seconds">00</span>
-                    </div>
-                    <div class="timer-controls">
-                        <button id="startTimer">Start</button>
-                        <button id="pauseTimer">Pause</button>
-                        <button id="resetTimer">Reset</button>
-                    </div>
-                </div>
-            </section>
         </main>
     </div>
+
+    <!-- Add footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>Discover delicious recipes tailored to your ingredients</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Popular Recipes</a></li>
+                    <li><a href="#">Cooking Tips</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/wakilahmedanam"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.facebook.com/wakilahmedanam"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/wakilahmedanam"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 QuickRecipes. All rights reserved</p>
+        </div>
+    </footer>
 
     <script src="config.js"></script>
     <script src="app.js"></script>
